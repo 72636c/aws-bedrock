@@ -26,18 +26,6 @@ steps:
       event:
         - pull_request
 
-  - name: stage cicd (test)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-cicd stage
-    depends_on:
-      - clone
-    environment: *test-environment
-    pull: always
-    when:
-      event:
-        - pull_request
-
   - name: stage dns (test)
     image: 72636c/stratus:base
     commands:
@@ -56,18 +44,6 @@ steps:
       - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-artefacts deploy
     depends_on:
       - stage artefacts (test)
-    environment: *test-environment
-    pull: always
-    when:
-      event:
-        - pull_request
-
-  - name: deploy cicd (test)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-cicd deploy
-    depends_on:
-      - stage cicd (test)
     environment: *test-environment
     pull: always
     when:
@@ -100,18 +76,6 @@ steps:
       event:
         - pull_request
 
-  - name: stage cicd (prod)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-cicd stage
-    depends_on:
-      - stage cicd (test)
-    environment: *prod-environment
-    pull: always
-    when:
-      event:
-        - pull_request
-
   - name: stage dns (prod)
     image: 72636c/stratus:base
     commands:
@@ -138,20 +102,6 @@ steps:
       event:
         - push
 
-  - name: deploy cicd (prod)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-cicd deploy
-    depends_on:
-      - clone
-    environment: *prod-environment
-    pull: always
-    when:
-      branch:
-        - master
-      event:
-        - push
-
   - name: deploy dns (prod)
     image: 72636c/stratus:base
     commands:
@@ -165,7 +115,3 @@ steps:
         - master
       event:
         - push
-
----
-kind: signature
-hmac: 617363a4e80f04ad2227901bd4bf559c9b8ecded6c9da1f9accf6f2d56c7eeb8
