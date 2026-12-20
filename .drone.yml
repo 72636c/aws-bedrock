@@ -26,36 +26,12 @@ steps:
       event:
         - pull_request
 
-  - name: stage dns (test)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-dns stage
-    depends_on:
-      - clone
-    environment: *test-environment
-    pull: always
-    when:
-      event:
-        - pull_request
-
   - name: deploy artefacts (test)
     image: 72636c/stratus:base
     commands:
       - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-artefacts deploy
     depends_on:
       - stage artefacts (test)
-    environment: *test-environment
-    pull: always
-    when:
-      event:
-        - pull_request
-
-  - name: deploy dns (test)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-dns deploy
-    depends_on:
-      - stage dns (test)
     environment: *test-environment
     pull: always
     when:
@@ -76,36 +52,10 @@ steps:
       event:
         - pull_request
 
-  - name: stage dns (prod)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-dns stage
-    depends_on:
-      - stage dns (test)
-    environment: *prod-environment
-    pull: always
-    when:
-      event:
-        - pull_request
-
   - name: deploy artefacts (prod)
     image: 72636c/stratus:base
     commands:
       - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-artefacts deploy
-    depends_on:
-      - clone
-    environment: *prod-environment
-    pull: always
-    when:
-      branch:
-        - master
-      event:
-        - push
-
-  - name: deploy dns (prod)
-    image: 72636c/stratus:base
-    commands:
-      - stratus --name {{env:ENVIRONMENT}}-aws-bedrock-dns deploy
     depends_on:
       - clone
     environment: *prod-environment

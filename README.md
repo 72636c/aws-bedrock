@@ -7,7 +7,6 @@ AWS base infrastructure.
 ## Components
 
 - Artefacts
-- DNS
 
 ## Pipeline
 
